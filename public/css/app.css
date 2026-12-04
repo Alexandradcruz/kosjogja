@@ -1,0 +1,291 @@
+/* ===== Warna dan dasar ===== */
+:root {
+    --ink: #1f2d3d;
+    --muted: #6b7b8f;
+    --blue: #4a80c0;
+    --blue-dark: #2f5f9a;
+    --blue-soft: #e8f1fb;
+    --paper: #f4f8fd;
+    --line: #dce7f3;
+    --danger: #a8433a;
+    --danger-bg: #fdeeec;
+    --ok: #2f6f55;
+    --ok-bg: #e6f4ee;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+}
+
+.wrap {
+    width: min(1100px, calc(100% - 36px));
+    margin: auto;
+}
+
+/* ===== Header dan footer ===== */
+.top {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--blue);
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.link {
+    color: var(--blue-dark);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    margin-top: 52px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ===== Tombol ===== */
+.btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 8px;
+    background: var(--blue);
+    color: #fff;
+    padding: 11px 17px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--blue-dark);
+}
+
+.btn-soft {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+}
+
+.btn-soft:hover {
+    background: #d6e6f8;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ===== Teks kecil ===== */
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--blue-dark);
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.page {
+    padding: 35px 0 70px;
+}
+
+/* ===== Form ===== */
+.field {
+    margin: 16px 0;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+}
+
+.error-text {
+    margin-top: 5px;
+    color: var(--danger);
+    font-size: 12px;
+}
+
+/* Fokus terlihat untuk pengguna keyboard */
+input:focus,
+button:focus,
+a:focus {
+    outline: 3px solid #7fb0e6;
+    outline-offset: 2px;
+}
+
+/* ===== Pesan ===== */
+.alert {
+    margin: 16px 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.alert-error {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.alert-success {
+    background: var(--ok-bg);
+    color: var(--ok);
+}
+
+/* ===== Kartu login ===== */
+.auth-card {
+    max-width: 430px;
+    margin: 58px auto 80px;
+    padding: 26px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+}
+
+.auth-card h1 {
+    margin: 9px 0;
+    font-size: 27px;
+    letter-spacing: -1px;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* ===== Galeri tipe kamar ===== */
+.room {
+    display: flex;
+    flex-direction: column;
+}
+
+.room-detail-button {
+    align-self: flex-start;
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+.room-detail-dialog {
+    width: min(1000px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 20px;
+    overflow: auto;
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 20px 70px rgb(20 35 55 / 25%);
+}
+
+.room-detail-dialog::backdrop {
+    background: rgb(20 35 55 / 62%);
+}
+
+.room-detail-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.room-detail-dialog-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.room-detail-close {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.room-photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.room-detail-photo {
+    display: block;
+    width: 100%;
+    height: clamp(180px, 28vw, 280px);
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+@media (max-width: 540px) {
+    .room-detail-dialog {
+        padding: 14px;
+    }
+
+    .room-photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .room-detail-photo {
+        height: 150px;
+    }
+}

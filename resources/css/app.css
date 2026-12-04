@@ -1,0 +1,26 @@
+.room-details {
+    margin-top: 18px;
+}
+
+.room-details summary {
+    display: inline-block;
+    cursor: pointer;
+    list-style: none;
+}
+
+.room-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.room-details-content {
+    margin-top: 18px;
+}
+
+.room-detail-photo {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
