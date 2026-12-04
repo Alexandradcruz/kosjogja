@@ -2,6 +2,12 @@
 
 KosJogja adalah aplikasi web untuk melihat informasi kos di Yogyakarta. Pengunjung bisa mencari kos berdasarkan nama, alamat, atau area, lalu melihat harga, tipe kamar, dan fasilitasnya. Admin mengelola informasi kos melalui halaman admin.
 
+## Tujuan project
+
+Project ini dibuat supaya informasi kos di Yogyakarta bisa dicari dari satu tempat. Pengunjung dapat melihat beberapa informasi kos dan menghubungi pemilik tanpa harus membuka halaman pengelolaan.
+
+Repository: [github.com/Alexandradcruz/kosjogja](https://github.com/Alexandradcruz/kosjogja)
+
 ## Fitur
 
 ### Pengunjung
@@ -91,21 +97,34 @@ Foto galeri tipe kamar berada di `storage/app/public/tipe-kamar`. Foto-foto ters
 
 Foto kos yang diunggah admin disimpan di `storage/app/public/kos`. Folder `public/storage` adalah tautan ke `storage/app/public` yang dibuat oleh `php artisan storage:link`.
 
-## Struktur file utama
+## Struktur dan nama berkas
 
 ```text
-app/Http/Controllers/KosController.php          Halaman daftar dan detail kos
+routes/web.php                                  Route halaman publik dan admin
+app/Http/Controllers/KosController.php          Daftar dan detail kos publik
 app/Http/Controllers/Admin/AuthController.php   Login dan logout admin
 app/Http/Controllers/Admin/KosController.php    Pengelolaan kos dan data grafik
-app/Models/                                     Model Kos dan TipeKamar
-app/Support/KosPhotoDefaults.php                 Pemilihan foto stok berdasarkan fasilitas
-database/migrations/                            Struktur tabel
+app/Models/Kos.php                              Model data kos
+app/Models/TipeKamar.php                        Model tipe kamar
+app/Models/User.php                             Model akun admin
+app/Support/KosPhotoDefaults.php                 Pemilihan foto stok dari fasilitas kamar
+database/migrations/                            Pembuatan tabel database
 database/seeders/DatabaseSeeder.php              Akun admin dan dua data kos awal
-resources/views/                                Halaman publik dan admin
-public/css/                                     Gaya halaman
-storage/app/public/tipe-kamar/                   Foto stok galeri kamar
-tests/Feature/                                  Pengujian fitur
+resources/views/layouts/app.blade.php            Kerangka halaman
+resources/views/kos/index.blade.php              Daftar kos publik
+resources/views/kos/show.blade.php               Detail kos
+resources/views/admin/auth/login.blade.php        Form login admin
+resources/views/admin/kos/index.blade.php         Dashboard, grafik, dan daftar kos admin
+resources/views/admin/kos/form.blade.php          Form data kos dan tipe kamar
+resources/views/admin/kos/_tipe.blade.php         Bagian form untuk satu tipe kamar
+public/css/app.css                               Gaya umum
+public/css/kos.css                               Gaya halaman publik
+public/css/admin.css                             Gaya halaman admin
+storage/app/public/tipe-kamar/                    Foto stok galeri kamar
+tests/Feature/KosDirectoryTest.php                Pengujian fitur utama
 ```
+
+Grafik berada di halaman daftar admin dan datanya disiapkan di `Admin/KosController.php`; project ini tidak memakai `DashboardController.php` terpisah.
 
 ## Pengujian
 
@@ -116,6 +135,29 @@ php artisan test
 ```
 
 Pengujian yang tersedia memeriksa daftar kos tayang, filter area, akses dashboard admin, dan grafik. Pada pemeriksaan terakhir, 3 pengujian dengan 11 assertion berhasil.
+
+## Alur demonstrasi
+
+1. Buka halaman utama. Tunjukkan daftar kos yang tayang, lalu cari nama atau area dan gunakan filter area.
+2. Buka detail salah satu kos. Tunjukkan alamat, fasilitas, tipe kamar, harga, dan galeri foto. Jelaskan bahwa foto kamar merupakan foto stok.
+3. Masuk lewat `/admin/login` menggunakan akun lokal yang tercantum di atas. Tunjukkan grafik jumlah kos per area dan per jenis kos.
+4. Tambahkan satu data kos untuk pengujian, isi dua tipe kamar dengan jumlah, harga, dan fasilitas berbeda, lalu simpan sebagai tayang.
+5. Tunjukkan kos tersebut di halaman publik. Kembali ke admin untuk mengubah data atau mengubah statusnya menjadi draft, lalu tunjukkan bahwa kos draft tidak tampil untuk pengunjung.
+6. Coba kirim form dengan kolom wajib yang kosong untuk menunjukkan validasi. Hapus kembali data uji jika tidak diperlukan.
+7. Logout dari akun admin.
+
+Gunakan data uji baru saat demonstrasi agar data kos yang sudah ada tidak ikut berubah atau terhapus.
+
+## Bukti kompetensi
+
+| Unit kompetensi | Bukti yang bisa ditunjukkan |
+|---|---|
+| J.620100.005.02 — Implementasi User Interface | Halaman daftar dan detail kos, form admin, serta stylesheet di `public/css/`. |
+| J.620100.010.01 — Eksekusi bahasa pemrograman berbasis teks, grafik, dan multimedia | Jalankan aplikasi dengan `php artisan serve`; tunjukkan halaman, grafik dashboard, dan galeri foto. |
+| J.620100.015.01 — Organisasi file sumber daya pemrograman | Tunjukkan pembagian route, controller, model, view, migration, seeder, stylesheet, dan pengujian pada struktur di atas. |
+| J.620100.016.01 — Guidelines dan best practices | Tunjukkan validasi form, perlindungan route admin dengan middleware, token CSRF, dan transaksi saat menyimpan kos beserta tipe kamarnya. |
+| J.620100.017.02 — Pemrograman terstruktur | Tunjukkan method controller, kondisi untuk pencarian dan status tayang, serta perulangan untuk menampilkan daftar kos dan tipe kamar. |
+| J.620100.019.02 — Penggunaan library atau komponen yang sudah tersedia | Tunjukkan pemakaian Laravel, Blade, Eloquent, validasi, autentikasi, dan penyimpanan file Laravel. |
 
 ## Batasan
 
