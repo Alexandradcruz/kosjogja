@@ -1,140 +1,125 @@
 # KosJogja
 
-KosJogja adalah aplikasi web direktori kos di Yogyakarta. Pengunjung dapat mencari kos berdasarkan nama atau area, melihat informasi kamar dan fasilitas, lalu menghubungi pemilik. Admin dapat mengelola listing kos dari dashboard.
-
-> Data awal dan akun admin dari seeder ditujukan untuk pengembangan lokal. Ganti kredensial dan periksa kembali data sebelum aplikasi dipublikasikan.
+KosJogja adalah aplikasi web untuk melihat informasi kos di Yogyakarta. Pengunjung bisa mencari kos berdasarkan nama, alamat, atau area, lalu melihat harga, tipe kamar, dan fasilitasnya. Admin mengelola informasi kos melalui halaman admin.
 
 ## Fitur
 
-### Halaman pengunjung
+### Pengunjung
 
-- Menampilkan daftar kos yang sudah diterbitkan.
-- Mencari kos berdasarkan nama, area, atau alamat.
-- Memfilter daftar berdasarkan area.
-- Melihat jenis kos, alamat, fasilitas umum, harga, tipe kamar, dan jumlah kamar.
-- Membuka galeri foto kamar yang dipilih berdasarkan fasilitas tipe kamar.
-- Menghubungi pemilik melalui nomor telepon yang tersedia.
+- Melihat kos yang sudah berstatus tayang.
+- Mencari kos berdasarkan nama, alamat, atau area.
+- Memfilter daftar kos berdasarkan area.
+- Melihat halaman detail, tipe kamar, harga, dan fasilitas.
+- Membuka galeri foto kamar. Foto stok dipilih berdasarkan fasilitas yang dicatat untuk tipe kamar.
+- Menghubungi pemilik melalui nomor telepon.
 
-### Dashboard admin
+### Admin
 
-- Login admin.
-- Menambah, mengubah, menerbitkan, menyembunyikan, dan menghapus data kos.
-- Menambahkan satu atau beberapa tipe kamar untuk setiap kos.
-- Mengisi harga, jumlah kamar, fasilitas, dan foto.
-- Melihat grafik jumlah kos per area dan per jenis kos (Putri, Putra, Campur).
+- Login dan logout.
+- Menambah, mengubah, dan menghapus data kos.
+- Mengatur status kos menjadi tayang atau draft.
+- Mengelola satu atau beberapa tipe kamar dalam satu kos.
+- Mengisi harga, jumlah kamar, fasilitas, serta mengunggah foto kos.
+- Melihat grafik jumlah kos berdasarkan area dan jenis kos (Putri, Putra, Campur).
 
 ## Teknologi
 
 - PHP 8.2 atau lebih baru
 - Laravel 12
-- MySQL atau SQLite
+- SQLite (pengaturan awal) atau MySQL
 - Blade, HTML, dan CSS
-- Node.js dan npm untuk proses aset frontend jika diperlukan
 
-## Persiapan
+## Menjalankan project
 
-Pastikan perangkat sudah memiliki PHP, Composer, database MySQL atau SQLite, serta Node.js dan npm.
+Pastikan PHP, Composer, dan ekstensi PHP untuk database yang dipilih sudah tersedia. Langkah berikut memakai Windows PowerShell dan SQLite, sesuai pengaturan pada `.env.example`.
 
-## Instalasi
+1. Pasang dependensi:
 
-1. Pasang dependensi PHP:
-
-   ```bash
+   ```powershell
    composer install
    ```
 
 2. Buat file konfigurasi lokal:
 
-   ```bash
-   cp .env.example .env
-   ```
-
-   Di Windows PowerShell, gunakan:
-
    ```powershell
    Copy-Item .env.example .env
    ```
 
-3. Buat kunci aplikasi:
+3. Jika memakai SQLite dan file database belum ada, buat file-nya:
 
-   ```bash
+   ```powershell
+   New-Item database/database.sqlite -ItemType File
+   ```
+
+4. Buat kunci aplikasi dan jalankan migrasi beserta data awal:
+
+   ```powershell
    php artisan key:generate
+   php artisan migrate --seed
    ```
 
-4. Atur koneksi database di `.env`.
+5. Hubungkan folder penyimpanan foto ke folder publik:
 
-   Untuk MySQL, isi variabel `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` sesuai konfigurasi lokal. Pastikan database sudah dibuat. Untuk SQLite, gunakan `DB_CONNECTION=sqlite` dan siapkan file database yang dirujuk oleh `DB_DATABASE`.
-
-5. Jalankan migrasi dan data awal:
-
-   ```bash
-   php artisan migrate
-   php artisan db:seed
-   ```
-
-6. Buat tautan untuk file yang disimpan pada disk publik:
-
-   ```bash
+   ```powershell
    php artisan storage:link
    ```
 
-   Jika tautan `public/storage` sudah ada, langkah ini tidak perlu diulang.
+   Langkah ini cukup dilakukan sekali. Jika `public/storage` sudah ada, lewati perintah tersebut.
 
-7. Jalankan aplikasi:
+6. Jalankan server lokal:
 
-   ```bash
+   ```powershell
    php artisan serve
    ```
 
-   Buka alamat yang ditampilkan oleh Artisan, biasanya `http://127.0.0.1:8000`.
+   Buka alamat yang ditampilkan di terminal, biasanya `http://127.0.0.1:8000`.
 
-### Aset frontend (opsional)
-
-Jika sedang mengubah aset yang dikelola npm/Vite, pasang dependensi dan buat hasil build:
-
-```bash
-npm install
-npm run build
-```
-
-## Pemeriksaan
-
-Jalankan pengujian fitur dengan:
-
-```bash
-php artisan test
-```
-
-Pengujian otomatis mencakup daftar kos tayang, filter area, akses dashboard admin, dan tampilan grafik. Untuk pemeriksaan manual, coba juga alur berikut:
-
-1. Buka halaman utama, cari nama kos, lalu pilih area.
-2. Buka detail kos dan periksa tipe kamar, fasilitas, galeri, serta tombol telepon.
-3. Login sebagai admin, tambah atau ubah data kos dan lebih dari satu tipe kamar.
-4. Kirim form dengan kolom wajib kosong untuk melihat pesan validasi.
-5. Periksa grafik dashboard setelah data kos diubah.
+Untuk memakai MySQL, buat database terlebih dahulu, lalu ubah nilai `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env` sebelum menjalankan migrasi.
 
 ## Login admin lokal
 
-Seeder membuat akun pengembangan berikut:
+Seeder membuat satu akun admin untuk pengembangan lokal:
 
 - Email: `admin@kosjogja.test`
 - Kata sandi: `jogja12345`
 
-Buka `/admin/login` setelah aplikasi berjalan. Ganti kata sandi bawaan sebelum aplikasi digunakan di luar lingkungan lokal.
+Buka `/admin/login` setelah server berjalan. Seeder akan mengatur kembali kata sandi tersebut setiap kali `php artisan db:seed` dijalankan. Jangan gunakan kredensial bawaan ini untuk aplikasi yang dipublikasikan.
 
-## Penyimpanan foto
+## Foto
 
-Foto unggahan kos dan foto stok galeri kamar disimpan di `storage/app/public`. Foto stok ditampilkan berdasarkan fasilitas kamar; foto tersebut merupakan ilustrasi dan bukan dokumentasi asli setiap kos. Catatan sumber foto tersedia di [`storage/app/public/tipe-kamar/SUMBER-FOTO.md`](storage/app/public/tipe-kamar/SUMBER-FOTO.md).
+Foto galeri tipe kamar berada di `storage/app/public/tipe-kamar`. Foto-foto tersebut merupakan foto stok untuk menggambarkan fasilitas, bukan foto asli setiap kos. Daftar sumber foto ada di [`storage/app/public/tipe-kamar/SUMBER-FOTO.md`](storage/app/public/tipe-kamar/SUMBER-FOTO.md).
 
-## Struktur penting
+Foto kos yang diunggah admin disimpan di `storage/app/public/kos`. Folder `public/storage` adalah tautan ke `storage/app/public` yang dibuat oleh `php artisan storage:link`.
+
+## Struktur file utama
 
 ```text
-app/Http/Controllers/       Controller halaman publik dan admin
-app/Models/                 Model Kos dan TipeKamar
-app/Support/                Pemetaan foto kamar berdasarkan fasilitas
-database/migrations/        Struktur tabel database
-database/seeders/           Akun admin dan data awal
-resources/views/            Template Blade
-public/css/                 Gaya halaman publik dan dashboard
-storage/app/public/         Foto unggahan dan foto stok
+app/Http/Controllers/KosController.php          Halaman daftar dan detail kos
+app/Http/Controllers/Admin/AuthController.php   Login dan logout admin
+app/Http/Controllers/Admin/KosController.php    Pengelolaan kos dan data grafik
+app/Models/                                     Model Kos dan TipeKamar
+app/Support/KosPhotoDefaults.php                 Pemilihan foto stok berdasarkan fasilitas
+database/migrations/                            Struktur tabel
+database/seeders/DatabaseSeeder.php              Akun admin dan dua data kos awal
+resources/views/                                Halaman publik dan admin
+public/css/                                     Gaya halaman
+storage/app/public/tipe-kamar/                   Foto stok galeri kamar
+tests/Feature/                                  Pengujian fitur
 ```
+
+## Pengujian
+
+Jalankan pengujian otomatis dengan:
+
+```powershell
+php artisan test
+```
+
+Pengujian yang tersedia memeriksa daftar kos tayang, filter area, akses dashboard admin, dan grafik. Pada pemeriksaan terakhir, 3 pengujian dengan 11 assertion berhasil.
+
+## Batasan
+
+- Aplikasi belum memiliki fitur pemesanan kos.
+- Pengunjung belum memiliki akun; akun yang tersedia hanya untuk admin.
+- Foto galeri tipe kamar adalah foto stok, sehingga belum tentu sama dengan kondisi kamar sebenarnya.
+- Tombol kontak menggunakan nomor telepon pemilik.
