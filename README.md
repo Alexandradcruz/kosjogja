@@ -159,12 +159,6 @@ Gunakan data uji baru saat demonstrasi agar data kos yang sudah ada tidak ikut b
 | J.620100.017.02 — Pemrograman terstruktur | Tunjukkan method controller, kondisi untuk pencarian dan status tayang, serta perulangan untuk menampilkan daftar kos dan tipe kamar. |
 | J.620100.019.02 — Penggunaan library atau komponen yang sudah tersedia | Tunjukkan pemakaian Laravel, Blade, Eloquent, validasi, autentikasi, dan penyimpanan file Laravel. |
 
-## Kendala dan perbaikan
-
-- **Foto kamar belum sesuai fasilitas.** Foto galeri awalnya terlihat berulang atau kurang cocok dengan fasilitas tipe kamar. Pemilihan foto kemudian dibuat berdasarkan fasilitas melalui `app/Support/KosPhotoDefaults.php`. Foto yang digunakan tetap foto stok, bukan foto asli kos.
-- **Foto galeri tidak ikut saat project diunggah.** Aturan bawaan penyimpanan Laravel mengabaikan file di `storage/app/public`. Aturannya disesuaikan agar foto stok di `storage/app/public/tipe-kamar` ikut tersimpan di repository, sedangkan foto unggahan kos tetap menjadi file lokal.
-- **Push pertama ditolak oleh GitHub.** Repository GitHub sudah memiliki commit README. Riwayat remote diambil dan digabungkan dengan project lokal, konflik README diselesaikan dengan mempertahankan README KosJogja, lalu project berhasil di-push.
-
 ## Batasan
 
 - Aplikasi belum memiliki fitur pemesanan kos.
